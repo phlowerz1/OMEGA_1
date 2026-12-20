@@ -1,0 +1,31 @@
+name: OMEGA expansion metadata audit
+on:
+  push:
+    paths:
+      - '.github/workflows/expansion-audit.yml'
+      - 'audits/expansion.tsv'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Audit public repository metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/contents/audits/expansion.tsv?ref=$GITHUB_SHA" --jq .content | base64 -d > candidates.tsv
+          test "$(wc -l < candidates.tsv)" -eq 160
+          echo '| Subsystem | Candidate | Canonical | License | Archived | Last push |' >> "$GITHUB_STEP_SUMMARY"
+          echo '|---|---|---|---|---|---|' >> "$GITHUB_STEP_SUMMARY"
+          while IFS=$'\t' read -r group repo; do
+            if data=$(gh api "repos/$repo" 2>/dev/null); then
+              jq -r --arg g "$group" --arg r "$repo" '[$g,$r,.full_name,(.license.spdx_id // "UNKNOWN"),(.archived|tostring),.pushed_at] | "| "+join(" | ")+" |"' <<< "$data" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "| $group | $repo | Unverified | Unknown | Unknown | Unknown |" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done < candidates.tsv
