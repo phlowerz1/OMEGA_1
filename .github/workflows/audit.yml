@@ -1,0 +1,30 @@
+name: OMEGA dependency audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/audit.yml'
+permissions:
+  contents: read
+jobs:
+  python-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        package: [langgraph, deepagents, graphiti-core, qdrant-client, gpt-researcher, crawl4ai, docling, deepeval, langfuse, litellm, sportsdataverse, nflreadpy, u8darts]
+    steps:
+      - name: Install and check isolated package
+        env:
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          python3 -m venv /tmp/omega
+          source /tmp/omega/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install --only-binary=:all: "$PACKAGE"
+          python -m pip check
+          python -m pip freeze
+          python -m pip install pip-audit
+          python -m pip_audit
