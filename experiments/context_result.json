@@ -1,0 +1,32 @@
+{
+  "package": "context-mode@2.2.22",
+  "index_ms": 19.47,
+  "full_text_bytes": 30340,
+  "results": [
+    {
+      "hit": true,
+      "context_bytes": 160,
+      "ms": 8.71
+    },
+    {
+      "hit": true,
+      "context_bytes": 160,
+      "ms": 3.86
+    },
+    {
+      "hit": true,
+      "context_bytes": 162,
+      "ms": 5.42
+    },
+    {
+      "hit": true,
+      "context_bytes": 163,
+      "ms": 2.76
+    },
+    {
+      "hit": true,
+      "context_bytes": 162,
+      "ms": 2.45
+    }
+  ]
+}
