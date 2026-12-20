@@ -1,0 +1,26 @@
+name: HIPPOCAMPUS upstream audit
+on:
+  push:
+    paths:
+      - '.github/workflows/hippocampus-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Inspect public upstream metadata without executing upstream code
+        run: |
+          echo '| Candidate | Canonical repository | License | Archived | Last push |' >> "$GITHUB_STEP_SUMMARY"
+          echo '|---|---|---|---|---|' >> "$GITHUB_STEP_SUMMARY"
+          for repo in Mirix-AI/MIRIX volcengine/OpenViking agiresearch/A-mem agentscope-ai/ReMe BAI-LAB/MemoryOS caura-ai/caura-memclaw langchain-ai/langmem nuster1128/MemEngine memodb-io/memobase supermemoryai/supermemory doobidoo/mcp-memory-service misaelzapata/memoirs alibaizhanov/mengram shihanwan/memonto microsoft/graphrag asg017/sqlite-vec xiaowu0162/LongMemEval snap-research/locomo thomasfevre/agent-memory-bench TsinghuaDatabaseGroup/AgenticMemory; do
+            if data=$(gh api "repos/$repo" 2>/dev/null); then
+              jq -r --arg r "$repo" '[$r,.full_name,(.license.spdx_id // "UNKNOWN"),(.archived|tostring),.pushed_at] | "| "+join(" | ")+" |"' <<< "$data" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "| $repo | Unverified | Unknown | Unknown | Unknown |" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
