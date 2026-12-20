@@ -1,0 +1,22 @@
+# HIPPOCAMPUS approved candidates
+- Mirix-AI/MIRIX — pending verification
+- volcengine/OpenViking — pending verification
+- agiresearch/A-mem — pending verification
+- agentscope-ai/ReMe — pending verification
+- BAI-LAB/MemoryOS — pending verification
+- caura-ai/caura-memclaw — pending verification
+- langchain-ai/langmem — pending verification
+- nuster1128/MemEngine — pending verification
+- memodb-io/memobase — pending verification
+- supermemoryai/supermemory — pending verification
+- doobidoo/mcp-memory-service — pending verification
+- misaelzapata/memoirs — pending verification
+- alibaizhanov/mengram — pending verification
+- shihanwan/memonto — pending verification
+- microsoft/graphrag — pending verification
+- asg017/sqlite-vec — pending verification
+- xiaowu0162/LongMemEval — pending verification
+- snap-research/locomo — pending verification
+- thomasfevre/agent-memory-bench — pending verification
+- TsinghuaDatabaseGroup/AgenticMemory — pending verification
+Prioritize memory gateway before agent expansion. Verify upstream identity, license, pinned revision, security and dependencies. Compare against SQLite FTS5 baseline and existing approved memory candidates. Use synthetic data only in public CI. Benchmark recall, provenance, temporal corrections, isolation, deletion, restart recovery and cross-agent transfer. No paid commitments, redundant stores or unreviewed upstream execution. See memory-core.md. Report actual outcomes, not inferred installation.
