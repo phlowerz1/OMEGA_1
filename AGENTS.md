@@ -15,8 +15,11 @@ Verified isolated Python 3.12 smoke with graphifyy==0.9.132; upstream requires P
 4. Inspect graphify-out/graph.json locally; use `graphify callers SYMBOL` or `graphify def SYMBOL` with the same clean environment. Cross-check with source. Keep outputs outside repositories; do not merge private project graphs or enable global indexes, semantic backends, hooks, watchdog services, or external graph exports.
 5. Record corpus, version, actual node/edge counts and query correctness. An inferred edge is not proof; use source and tests. Stale graphs are not authoritative.
 
-## OmniRoute — hold, not installed
-Candidate v3.8.56 is a separate OpenAI-compatible gateway (Node >=22.22.2 <23 or >=24 <27); no direct replacement for existing LiteLLM/routing. No automatic provider enrollment, credential import, paid fallback, TLS interception, quota circumvention or external routing. Before activation, review exact package and dependency security, license, provider terms and data handling; benchmark against existing routing in loopback with mock providers, explicit allowlist, no paid fallback, max request budget, redacted logs, auth and fail-closed behavior. Free-tier claims are not guaranteed free usage. Require verified isolated test and owner approval for external credential use.
+
+Shared reproducible smoke test: https://github.com/phlowerz1/OMEGA_1/blob/main/experiments/graphify_smoke.py — run with the isolated graphifyy 0.9.132 virtualenv Python. Uses a disposable synthetic fixture, a cleared credential environment and disabled LLM backend; checks the graph and caller. Passed locally with 3 nodes, 3 edges and expected caller; missing dependency fails closed. No project data or API calls are required.
+
+## OmniRoute — evaluated, deferred from preview scope
+Decision 2026-12-21: do not install OmniRoute for this preview. The already-approved LiteLLM candidate offers overlapping multi-provider routing through a unified API and gateway; see https://github.com/BerriAI/litellm. Neither gateway is assumed deployed. Prefer a single minimal routing layer; mock-test it before external calls. Reopen OmniRoute only for a documented unmet routing requirement, after security and dependency review, isolated benchmark and approved provider/cost configuration. No automatic enrollment, credential import, paid fallback, TLS interception, quota circumvention, or external routing. OmniRoute is not a blocker for the four-repository adoption decision or December 27 preview.
 
 ## Audit sources and scope
 - https://github.com/DietrichGebert/ponytail — MIT, skill blob d64edd32265ba21cbf5270158f04e97d96925f27.
